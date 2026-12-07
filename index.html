@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kajkavski rječnik — objedinjeni</title>
+<meta name="description" content="Objedinjeni rječnik kajkavskih govora: standardni hrvatski i sve zabilježene kajkavske varijante, s oblicima točno kako su zapisani u izvorima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="zaglavlje">
+  <div class="okvir">
+    <a class="naslov" href="#">
+      <span class="naslov-glavni">Kajkavski rječnik</span>
+      <span class="naslov-pod">objedinjeni rječnik kajkavskih govora — oblici onako kako su zapisani</span>
+    </a>
+    <nav class="izbornik" aria-label="Glavni izbornik">
+      <a href="#" data-nav="pretraga">Pretraga</a>
+      <a href="#kazalo/k" data-nav="kazalo">Kazalo</a>
+      <a href="#frazemi" data-nav="frazemi">Frazemi</a>
+      <a href="#izvori" data-nav="izvori">Izvori</a>
+      <a href="#o" data-nav="o">O rječniku</a>
+    </nav>
+  </div>
+</header>
+
+<main class="okvir">
+  <section class="trazilica" aria-label="Pretraga">
+    <div class="polje-red">
+      <input id="upit" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Upiši riječ ili frazem — breg, brejg, brijeg, krumpir…" aria-label="Riječ za pretragu">
+    </div>
+    <div class="postavke">
+      <div class="segment" role="radiogroup" aria-label="Smjer">
+        <button type="button" data-smjer="oba" role="radio">Oba smjera</button>
+        <button type="button" data-smjer="kajk" role="radio">kajkavski → standard</button>
+        <button type="button" data-smjer="std" role="radio">standard → kajkavski</button>
+      </div>
+      <label class="strogost">
+        <span>Podudaranje:</span>
+        <select id="strogost">
+          <option value="0">točno kako piše</option>
+          <option value="1">bez naglasaka</option>
+          <option value="2">široko (diftonzi, jat, č/c)</option>
+          <option value="3">najšire (i slični oblici, opisi)</option>
+        </select>
+      </label>
+      <details class="filtri" id="filtri">
+        <summary>Izvori i krajevi <span id="filtri-stanje"></span></summary>
+        <div class="filtri-tijelo">
+          <div><h4>Krajevi</h4><div id="filtri-krajevi"></div></div>
+          <div><h4>Izvori</h4><div id="filtri-izvori"></div>
+            <p class="filtri-gumbi"><button type="button" id="filtri-svi">uključi sve</button></p></div>
+        </div>
+      </details>
+    </div>
+    <p class="pomoc" id="pomoc"></p>
+  </section>
+
+  <section id="sadrzaj" aria-live="polite"></section>
+</main>
+
+<footer class="podnozje">
+  <div class="okvir" id="podnozje"></div>
+</footer>
+
+<script src="podaci/rjecnik.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
