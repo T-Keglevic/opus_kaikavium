@@ -297,7 +297,8 @@
     html += '<div class="varijante">';
     for (const v of vs) {
       const zis = v[1].filter(zapisAktivan);
-      const krajevi = [...new Set(zis.map(zi => I[Z[zi][0]].kraj).filter(Boolean))];
+      const mjesta = [...new Set(zis.map(zi => Z[zi][5] || I[Z[zi][0]].mjesto || I[Z[zi][0]].kraj).filter(Boolean))];
+      const krajevi = mjesta.length > 4 ? mjesta.slice(0, 4).concat(['…']) : mjesta;
       html += `<details class="varijanta"${otvori ? ' open' : ''}><summary><span class="oblik">${esc(v[0])}</span>${oznakeGlosa(zis)}<span class="gdje">${esc(krajevi.join(', '))}</span></summary>
         <table class="potvrde"><thead><tr><th>Izvor</th><th>Str.</th><th>Gram.</th><th>Značenje u izvoru</th><th>Mjesto</th></tr></thead><tbody>`;
       for (const zi of zis) {
