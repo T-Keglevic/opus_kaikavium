@@ -378,7 +378,7 @@
   function prikaziIzvore() {
     const red = (c, ii) => `<tr><td>${oznakaIzvora(ii, c.stoljece)}</td><td><strong>${esc(c.naslov)}</strong>${c.autor ? '<br>' + esc(c.autor) : ''}${c.bibliografija ? `<br><small>${esc(c.bibliografija)}</small>` : ''}${c.url ? `<br><small><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></small>` : ''}${c.napomena ? `<div class="opis">${esc(c.napomena)}</div>` : ''}</td>
       <td>${esc(c.godina)}</td><td>${esc(c.vrsta_djela)}</td><td>${esc([c.kraj, c.mjesto].filter(Boolean).join(' — '))}</td><td class="broj">${c.broj}</td><td class="broj">${c.broj_fraz || ''}</td></tr>`;
-    sadrzaj.innerHTML = `<div class="detalj-glava"><h2>Izvori</h2><div class="podnaslov">izvora: ${I.length} · glosa: ${Z.length} · frazema: ${FZ.length}</div></div>
+    sadrzaj.innerHTML = `<div class="detalj-glava"><h2>Izvori</h2><div class="podnaslov">izvora: ${I.length} · glosa: ${Z.length} · frazema: ${F.length} (${FZ.length} zapisa)</div></div>
       <div class="tablica-omot"><table class="tablica"><thead><tr><th></th><th>Naslov</th><th>God.</th><th>Vrsta</th><th>Kraj / mjesto</th><th>Glosa</th><th>Frazema</th></tr></thead><tbody>${I.map(red).join('')}</tbody></table></div>`;
   }
   function prikaziO() {
@@ -407,7 +407,7 @@
     const probni = I.some(c => /PROBN/i.test(c.napomena + c.naslov));
     sadrzaj.innerHTML = `${probni ? '<p class="upozorenje">Prikazani su <strong>probni, izmišljeni podaci</strong> za isprobavanje. Nestat će kad se dodaju pravi izvori.</p>' : ''}
       ${napomenaCitatelju()}
-      <p class="brojke">${L.length} leksema · ${nOblika} zabilježenih oblika · ${stdRijeci.length} standardnih riječi · ${F.length} frazema · ${I.length} izvora</p>
+      <p class="brojke">${Z.length} glosa · ${L.length} leksema · ${nOblika} zabilježenih oblika · ${stdRijeci.length} standardnih riječi · ${F.length} frazema (${FZ.length} zapisa) · ${I.length} izvora</p>
       ${primjeri.length ? `<h2 class="odjeljak-naslov">Leksemi s najviše zabilježenih oblika</h2><div class="primjeri-pocetna">${primjeri.map(li => karticaLeksema({ li, pogoci: new Set() })).join('')}</div>` : ''}`;
   }
 
@@ -466,6 +466,6 @@
   }
   window.addEventListener('hashchange', usmjeri);
   nacrtajFiltre();
-  $('#podnozje').innerHTML = `${L.length} leksema · ${F.length} frazema · ${I.length} izvora · podaci od ${esc(R.nastalo)} · preuzmi: <a href="podaci/rjecnik.csv" download>rječnik (CSV)</a>, <a href="podaci/frazemi.csv" download>frazemi (CSV)</a><br>${napomenaCitatelju(true)}`;
+  $('#podnozje').innerHTML = `${Z.length} glosa · ${L.length} leksema · ${F.length} frazema (${FZ.length} zapisa) · ${I.length} izvora · podaci od ${esc(R.nastalo)} · preuzmi: <a href="podaci/rjecnik.csv" download>rječnik (CSV)</a>, <a href="podaci/frazemi.csv" download>frazemi (CSV)</a><br>${napomenaCitatelju(true)}`;
   usmjeri();
 })();
